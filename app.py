@@ -298,12 +298,15 @@ def page_publique(svc):
         try:
             e = svc.etat()
             st.progress(min(e.confirmees / e.capacite, 1.0))
-            if e.complet:
+            if e.file_std:
                 st.warning("Complet — vous pouvez tout de même vous inscrire sur liste d'attente.")
             else:
                 st.markdown(f"**{e.restantes} places restantes** sur {e.capacite}")
             if e.capacite_pmr:
-                st.markdown(f"♿ **{e.pmr_restantes} places PMR restantes** sur {e.capacite_pmr}")
+                if e.file_pmr:
+                    st.markdown("♿ **Places PMR : complet** — liste d'attente possible.")
+                else:
+                    st.markdown(f"♿ **{e.pmr_restantes} places PMR restantes** sur {e.capacite_pmr}")
         except Exception:
             st.caption("Compteur momentanément indisponible.")
 

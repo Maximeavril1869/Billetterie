@@ -117,6 +117,11 @@
 - Mail : rang fixé au moment de l'inscription (texte le précise) + invitation à ouvrir le lien pour le rang à jour. Page : rang actuel affiché en encadré. Mail de modification inchangé.
 - 2 tests ajoutés (53 tests OK).
 
+## 2026-12-09 (fin) — v1.2.1 : compteur public cohérent avec la file d'attente
+- Constat : avec une demande en attente (ex. 2 places pour 1 place libre), la page publique affichait « 1 place restante » alors qu'une nouvelle demande partait en attente.
+- Page publique : « Complet — liste d'attente » (standard) ou « Places PMR : complet » dès qu'une demande attend dans la catégorie. Compteur réel conservé sur la page admin. `Etat.file_std` / `file_pmr` dans `core/service.py`.
+- 1 test ajouté (54 tests OK).
+
 ## Reste à faire
 - Créer le document Grist, la clé API et le mot de passe d'application Gmail.
 - Lancer `setup_grist.py`, déployer sur Streamlit Community Cloud, renseigner les secrets.

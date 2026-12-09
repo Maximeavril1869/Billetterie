@@ -28,6 +28,17 @@ class Etat:
     en_attente: int
     capacite_pmr: int = 0
     pmr_confirmees: int = 0
+    attente_std: int = 0   # demandes en attente qui touchent les places standard
+    attente_pmr: int = 0   # demandes en attente qui touchent les places PMR
+
+    @property
+    def file_std(self):
+        """Vrai si une nouvelle demande standard irait en liste d'attente (complet, ou file déjà ouverte)."""
+        return self.complet or self.attente_std > 0
+
+    @property
+    def file_pmr(self):
+        return self.pmr_complet or self.attente_pmr > 0
 
     @property
     def restantes(self):
@@ -80,6 +91,8 @@ class Billetterie:
             en_attente=sum(1 for r in recs if r["statut"] == ATTENTE),
             capacite_pmr=self.capacite_pmr,
             pmr_confirmees=pmr,
+            attente_std=sum(1 for r in recs if r["statut"] == ATTENTE and r["places"] > 0),
+            attente_pmr=sum(1 for r in recs if r["statut"] == ATTENTE and r.get("pmr", 0) > 0),
         )
 
     def trouver(self, token):

@@ -42,6 +42,7 @@ Visiteur ──► app.py (Streamlit) ──► core/service.py (règles métier
   en attente existe déjà dans la même catégorie, même s'il reste des places. Les mails de liste d'attente sont
   envoyés à l'inscription (`message_attente`) et à la promotion (`message_promotion`).
 - Rang en liste d'attente (`rang_attente`) : affiché dans le mail d'inscription en attente (rang du moment) et sur la page du lien (rang à jour) ; aucun mail quand il change.
+- Compteur public : « Complet » (standard) / « Places PMR : complet » dès que la catégorie est pleine OU qu'une demande y attend (`Etat.file_std`, `file_pmr`) ; la page admin garde le compteur réel.
 - Annuler à la main dans Grist ne prévient personne : utiliser le bouton « Promouvoir la liste d'attente » de la page admin.
 - Si l'envoi du mail échoue, la réservation reste enregistrée et le visiteur est prévenu.
 - Les noms et e-mails ne sont jamais affichés publiquement.

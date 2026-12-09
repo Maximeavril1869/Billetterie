@@ -146,6 +146,15 @@ def test_rang_par_categorie():
     assert b.rang_attente(b.trouver(p.reservation["token"])) == 1
 
 
+def test_compteur_public_complet_si_file_ouverte():
+    b, _, _ = fabrique(capacite=4, pmr=1)
+    res(b, "A", 3)
+    assert not b.etat().file_std
+    res(b, "B", 2)          # attente : il reste 1 place mais la file est ouverte
+    e = b.etat()
+    assert e.restantes == 1 and e.file_std and not e.file_pmr
+
+
 def test_annuler_deux_fois_ou_token_inconnu():
     b, _, _ = fabrique()
     r = res(b, "A")
