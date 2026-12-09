@@ -4,7 +4,7 @@ Billetterie **gratuite** pour le Concert de la Sainte Cécile (Association des m
 12 décembre 2026, 17h, salle La 2Deuche à Lempdes. 300 places standard + 4 places PMR.
 
 - Page publique avec compteur de places restantes et formulaire de réservation
-- Liste d'attente automatique quand c'est complet
+- Liste d'attente automatique quand c'est complet (ordre d'arrivée strict par catégorie)
 - E-mail de confirmation (Gmail) avec lien d'annulation personnel
 - Annulation totale ou partielle (au choix) → les places sont libérées et la liste d'attente est promue (mails envoyés)
 - Page admin (`?admin=1`) + liste complète dans Grist (la base de données)

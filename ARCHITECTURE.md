@@ -24,7 +24,7 @@ Visiteur ──► app.py (Streamlit) ──► core/service.py (règles métier
 ## Règles
 
 - Deux jauges : 300 places standard et 4 places PMR (en plus). Réservation confirmée si les deux jauges
-  suffisent, sinon liste d'attente (une même liste, promotion dans l'ordre d'arrivée).
+  suffisent, sinon liste d'attente (une même liste, promotion dans l'ordre d'arrivée, strict par catégorie : voir plus bas).
 - Plafond par réservation : 10 places (PMR comprises), dont 2 PMR au plus.
 - Téléphone obligatoire (9 à 15 chiffres) : l'asso rappelle toute personne ayant saisi une observation. L'observation est rappelée dans les mails de confirmation, d'attente, de promotion et de modification.
 - Infos affichées en en-tête et dans les mails : ouverture des portes à 16h, placement libre (valeurs dans `core/settings.py`, dictionnaire `CONCERT`).
@@ -36,7 +36,11 @@ Visiteur ──► app.py (Streamlit) ──► core/service.py (règles métier
 - Un verrou protège les réservations simultanées dans l'appli ; un contrôle après écriture
   rétrograde la plus récente en attente si deux processus ont débordé la jauge.
 - Annulation : statut `annulee`, puis promotion de la liste d'attente dans l'ordre d'arrivée
-  (une demande trop grosse pour les places libres est sautée).
+  Ordre strict par catégorie (standard / PMR) : une demande en attente qui ne rentre pas bloque, dans chaque catégorie
+  qu'elle touche, toutes les demandes arrivées après elle (aucune n'est promue ni confirmée « en passant devant »).
+  Une demande n'est jamais confirmée partiellement. Une nouvelle réservation va aussi en attente si une demande
+  en attente existe déjà dans la même catégorie, même s'il reste des places. Les mails de liste d'attente sont
+  envoyés à l'inscription (`message_attente`) et à la promotion (`message_promotion`).
 - Annuler à la main dans Grist ne prévient personne : utiliser le bouton « Promouvoir la liste d'attente » de la page admin.
 - Si l'envoi du mail échoue, la réservation reste enregistrée et le visiteur est prévenu.
 - Les noms et e-mails ne sont jamais affichés publiquement.

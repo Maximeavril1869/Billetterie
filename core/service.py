@@ -128,6 +128,13 @@ class Billetterie:
                 )
             std, pmr_conf = _totaux(recs)
             ok = std + places <= self.capacite and pmr_conf + pmr <= self.capacite_pmr
+            # Ordre d'arrivée : on ne double pas une demande déjà en attente dans la même catégorie.
+            if any(
+                r["statut"] == ATTENTE
+                and ((places > 0 and r["places"] > 0) or (pmr > 0 and r.get("pmr", 0) > 0))
+                for r in recs
+            ):
+                ok = False
             statut = CONFIRMEE if ok else ATTENTE
             token = secrets.token_urlsafe(16)
             champs = {
@@ -224,12 +231,20 @@ class Billetterie:
         std, pmr = _totaux(recs)
         libres_std, libres_pmr = self.capacite - std, self.capacite_pmr - pmr
         promus = []
+        # Ordre strict par catégorie : une demande en attente qui ne peut pas passer bloque, pour chaque
+        # catégorie qu'elle touche (standard et/ou PMR), toutes les demandes arrivées après elle.
+        bloque_std = bloque_pmr = False
         for r in sorted((r for r in recs if r["statut"] == ATTENTE), key=lambda x: x["id"]):
-            if r["places"] <= libres_std and r.get("pmr", 0) <= libres_pmr:
+            ps, pp = r["places"], r.get("pmr", 0)
+            bloque = (ps > 0 and bloque_std) or (pp > 0 and bloque_pmr)
+            if not bloque and ps <= libres_std and pp <= libres_pmr:
                 self.store.update(r["id"], {"statut": CONFIRMEE})
-                libres_std -= r["places"]
-                libres_pmr -= r.get("pmr", 0)
+                libres_std -= ps
+                libres_pmr -= pp
                 promus.append({**r, "statut": CONFIRMEE})
+            else:
+                bloque_std = bloque_std or ps > 0
+                bloque_pmr = bloque_pmr or pp > 0
         return promus
 
     def renvoyer_nouveau_lien(self):

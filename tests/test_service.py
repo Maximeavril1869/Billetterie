@@ -91,6 +91,37 @@ def test_promotion_saute_les_trop_gros():
     assert [p["nom"] for p in promus] == ["B"]
 
 
+def test_ordre_strict_une_place_ne_double_pas_deux_places():
+    b, _, _ = fabrique(capacite=4)
+    a = res(b, "A", 3)
+    c = res(b, "B", 2)      # attente (1 place libre seulement)
+    assert c.statut == "attente"
+    d = res(b, "C", 1)      # 1 place libre mais B est avant lui : attente
+    assert d.statut == "attente"
+    _, promus = b.annuler(a.reservation["token"])
+    assert [p["nom"] for p in promus] == ["B", "C"]
+
+
+def test_ordre_strict_bloque_les_suivants_quand_les_places_liberees_ne_suffisent_pas():
+    b, _, _ = fabrique(capacite=4)
+    a = res(b, "A", 2)
+    res(b, "A2", 2)
+    res(b, "B", 3)          # attente
+    res(b, "C", 1)          # attente derrière B
+    _, promus = b.annuler(a.reservation["token"])   # 2 places libres, B en veut 3
+    assert promus == []
+    assert b.etat().confirmees == 2 and b.etat().en_attente == 2
+
+
+def test_ordre_strict_par_categorie_pmr_ne_bloque_pas_le_standard():
+    b, _, _ = fabrique(capacite=4, pmr=1)
+    res(b, "A", 0, 1)       # PMR plein
+    p = res(b, "B", 0, 1)   # attente PMR
+    assert p.statut == "attente"
+    assert res(b, "C", 2).statut == "confirmee"   # standard libre : pas bloqué par B
+    assert res(b, "D", 0, 1).statut == "attente"
+
+
 def test_annuler_deux_fois_ou_token_inconnu():
     b, _, _ = fabrique()
     r = res(b, "A")

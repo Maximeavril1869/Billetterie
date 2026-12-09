@@ -105,6 +105,12 @@
 - Numéro de version affiché en bas de chaque page (`VERSION` dans `core/settings.py`) : **1.1.0**. 2 tests ajoutés (48 tests OK).
 - À vérifier par l'utilisateur sur le site : places restantes = 300 − total confirmé dans Grist.
 
+## 2026-12-09 — v1.1.1 : liste d'attente en ordre strict par catégorie
+- Constat : à l'annulation, une demande en attente trop grosse était sautée et des demandes plus petites arrivées après passaient devant (1 place avant 2 places). Idem à l'inscription : une nouvelle demande de 1 place était confirmée s'il restait 1 place alors qu'une demande de 2 places attendait.
+- Règle choisie par l'utilisateur : ordre strict par catégorie (standard / PMR). Une demande en attente qui ne rentre pas bloque les suivantes dans les catégories qu'elle touche ; l'autre catégorie n'est pas bloquée.
+- Code : `_promouvoir()` et `reserver()` dans `core/service.py`. Confirmation toujours totale, jamais partielle. Mails inchangés.
+- 3 tests ajoutés (51 tests OK). Aucune demande en attente n'existait encore : personne n'est concerné.
+
 ## Reste à faire
 - Créer le document Grist, la clé API et le mot de passe d'application Gmail.
 - Lancer `setup_grist.py`, déployer sur Streamlit Community Cloud, renseigner les secrets.
