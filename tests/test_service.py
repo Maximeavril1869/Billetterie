@@ -122,6 +122,30 @@ def test_ordre_strict_par_categorie_pmr_ne_bloque_pas_le_standard():
     assert res(b, "D", 0, 1).statut == "attente"
 
 
+def test_rang_dans_le_mail_et_apres_annulation():
+    b, _, mailer = fabrique(capacite=2)
+    a = res(b, "A", 2)
+    x = res(b, "X", 1)
+    y = res(b, "Y", 2)
+    assert (x.statut, y.statut) == ("attente", "attente")
+    assert "1e sur la liste d'attente" in mailer.envoyes[-2][2]
+    assert "2e sur la liste d'attente" in mailer.envoyes[-1][2]
+    assert b.rang_attente(b.trouver(y.reservation["token"])) == 2
+    assert b.rang_attente(b.trouver(a.reservation["token"])) is None
+    b.annuler(x.reservation["token"])
+    assert b.rang_attente(b.trouver(y.reservation["token"])) == 1
+
+
+def test_rang_par_categorie():
+    b, _, _ = fabrique(capacite=1, pmr=1)
+    res(b, "A", 1)
+    res(b, "B", 0, 1)
+    s = res(b, "C", 1)      # attente standard
+    p = res(b, "D", 0, 1)   # attente PMR : ne compte pas la demande standard C
+    assert b.rang_attente(b.trouver(s.reservation["token"])) == 1
+    assert b.rang_attente(b.trouver(p.reservation["token"])) == 1
+
+
 def test_annuler_deux_fois_ou_token_inconnu():
     b, _, _ = fabrique()
     r = res(b, "A")

@@ -91,13 +91,15 @@ def message_confirmation(rec, app_url):
     return f"Réservation confirmée - {CONCERT['titre']}", corps
 
 
-def message_attente(rec, app_url):
+def message_attente(rec, app_url, rang=None):
+    position = f"Au moment de votre inscription, vous êtes {rang}e sur la liste d'attente.\n\n" if rang else ""
     corps = (
         f"Bonjour {_qui(rec)},\n\n"
         f"Les places demandées ne sont plus disponibles : votre demande de {_places_txt(rec)} "
         "est sur LISTE D'ATTENTE. Vous serez prévenu par mail si des places se libèrent.\n\n"
+        f"{position}"
         f"{_infos()}\n{_obs(rec)}\n"
-        f"Pour retirer votre demande :\n{_lien(app_url, rec['token'])}\n"
+        f"Pour retirer votre demande, ou voir votre rang à jour :\n{_lien(app_url, rec['token'])}\n"
     )
     return f"Liste d'attente - {CONCERT['titre']}", corps
 

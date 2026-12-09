@@ -111,6 +111,12 @@
 - Code : `_promouvoir()` et `reserver()` dans `core/service.py`. Confirmation toujours totale, jamais partielle. Mails inchangés.
 - 3 tests ajoutés (51 tests OK). Aucune demande en attente n'existait encore : personne n'est concerné.
 
+## 2026-12-09 (suite) — v1.2.0 : rang sur la liste d'attente
+- Demande : indiquer « vous êtes Xe sur la liste d'attente » dans le mail d'inscription en attente, et sur la page du lien d'annulation. Pas de mail quand le rang change.
+- Rang = elle-même + demandes en attente arrivées avant qui touchent la même catégorie (standard / PMR) : `rang_attente()` dans `core/service.py`.
+- Mail : rang fixé au moment de l'inscription (texte le précise) + invitation à ouvrir le lien pour le rang à jour. Page : rang actuel affiché en encadré. Mail de modification inchangé.
+- 2 tests ajoutés (53 tests OK).
+
 ## Reste à faire
 - Créer le document Grist, la clé API et le mot de passe d'application Gmail.
 - Lancer `setup_grist.py`, déployer sur Streamlit Community Cloud, renseigner les secrets.

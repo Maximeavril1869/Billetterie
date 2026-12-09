@@ -127,6 +127,9 @@ def page_annulation(svc, token):
         return
     detail = f"{rec['places']} place(s)" + (f" + {rec['pmr']} PMR" if rec["pmr"] else "")
     st.write(f"Réservation au nom de **{rec['prenom']} {rec['nom']}** : {detail}.")
+    rang = svc.rang_attente(rec)
+    if rang:
+        st.info(f"Vous êtes actuellement **{rang}e** sur la liste d'attente.")
     st.caption("Votre rang d'arrivée est conservé si vous annulez seulement une partie des places.")
     a_std = a_pmr = 0
     if rec["places"]:

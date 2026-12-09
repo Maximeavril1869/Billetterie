@@ -90,6 +90,20 @@ class Billetterie:
                 return r
         return None
 
+    def rang_attente(self, rec, recs=None):
+        """Position (1 = premier) d'une demande en liste d'attente : elle-même + les demandes en attente
+        arrivées avant elle qui touchent la même catégorie (standard et/ou PMR). None si pas en attente."""
+        if rec["statut"] != ATTENTE:
+            return None
+        recs = self.store.list() if recs is None else recs
+        ps, pp = rec["places"], rec.get("pmr", 0)
+        avant = sum(
+            1 for r in recs
+            if r["statut"] == ATTENTE and r["id"] < rec["id"]
+            and ((ps > 0 and r["places"] > 0) or (pp > 0 and r.get("pmr", 0) > 0))
+        )
+        return avant + 1
+
     # ---------- réservation ----------
     def reserver(self, prenom, nom, email, telephone, places, pmr=0, observations=""):
         prenom = (prenom or "").strip()
@@ -147,9 +161,13 @@ class Billetterie:
             if statut == CONFIRMEE:
                 statut = self._verifier_jauge(rec_id)
             rec = {"id": rec_id, **champs, "statut": statut}
+            rang = self.rang_attente(rec)
 
-        fabrique = m.message_confirmation if statut == CONFIRMEE else m.message_attente
-        return Resultat(statut, rec, self._envoyer(rec, *fabrique(rec, self.app_url)))
+        if statut == CONFIRMEE:
+            msg = m.message_confirmation(rec, self.app_url)
+        else:
+            msg = m.message_attente(rec, self.app_url, rang)
+        return Resultat(statut, rec, self._envoyer(rec, *msg))
 
     def _verifier_jauge(self, rec_id):
         """Garde-fou si deux réservations arrivent en même temps depuis deux processus :
