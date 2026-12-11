@@ -122,6 +122,12 @@
 - Page publique : « Complet — liste d'attente » (standard) ou « Places PMR : complet » dès qu'une demande attend dans la catégorie. Compteur réel conservé sur la page admin. `Etat.file_std` / `file_pmr` dans `core/service.py`.
 - 1 test ajouté (54 tests OK).
 
+## 2026-12-11 — v1.3.0 : 300 places au total, PMR comprises
+- Demande : la salle compte 300 places PMR comprises (et non 300 + 4). Jauge standard passée à 296 (`CAPACITE`), PMR 4 (`CAPACITE_PMR`), deux jauges toujours séparées.
+- Page publique : « X places restantes sur 300 » (standard + PMR additionnés), barre de progression sur 300, ligne PMR conservée. Page admin : totaux sur 300 + ligne de détail standard / PMR.
+- Réservations existantes inchangées ; si plus de 296 places standard étaient déjà confirmées, plus aucune nouvelle réservation standard n'est acceptée.
+- 1 test ajouté (55 tests OK).
+
 ## Reste à faire
 - Créer le document Grist, la clé API et le mot de passe d'application Gmail.
 - Lancer `setup_grist.py`, déployer sur Streamlit Community Cloud, renseigner les secrets.

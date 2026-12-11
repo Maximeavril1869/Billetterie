@@ -23,7 +23,7 @@ Visiteur ──► app.py (Streamlit) ──► core/service.py (règles métier
 
 ## Règles
 
-- Deux jauges : 300 places standard et 4 places PMR (en plus). Réservation confirmée si les deux jauges
+- Deux jauges : 296 places standard et 4 places PMR (300 au total). Réservation confirmée si les deux jauges
   suffisent, sinon liste d'attente (une même liste, promotion dans l'ordre d'arrivée, strict par catégorie : voir plus bas).
 - Plafond par réservation : 10 places (PMR comprises), dont 2 PMR au plus.
 - Téléphone obligatoire (9 à 15 chiffres) : l'asso rappelle toute personne ayant saisi une observation. L'observation est rappelée dans les mails de confirmation, d'attente, de promotion et de modification.
@@ -42,7 +42,7 @@ Visiteur ──► app.py (Streamlit) ──► core/service.py (règles métier
   en attente existe déjà dans la même catégorie, même s'il reste des places. Les mails de liste d'attente sont
   envoyés à l'inscription (`message_attente`) et à la promotion (`message_promotion`).
 - Rang en liste d'attente (`rang_attente`) : affiché dans le mail d'inscription en attente (rang du moment) et sur la page du lien (rang à jour) ; aucun mail quand il change.
-- Compteur public : « Complet » (standard) / « Places PMR : complet » dès que la catégorie est pleine OU qu'une demande y attend (`Etat.file_std`, `file_pmr`) ; la page admin garde le compteur réel.
+- Compteur public : total « X places restantes sur 300 » (standard + PMR) puis ligne PMR ;  « Complet » (standard) / « Places PMR : complet » dès que la catégorie est pleine OU qu'une demande y attend (`Etat.file_std`, `file_pmr`) ; la page admin garde le compteur réel.
 - Annuler à la main dans Grist ne prévient personne : utiliser le bouton « Promouvoir la liste d'attente » de la page admin.
 - Si l'envoi du mail échoue, la réservation reste enregistrée et le visiteur est prévenu.
 - Les noms et e-mails ne sont jamais affichés publiquement.

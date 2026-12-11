@@ -155,6 +155,13 @@ def test_compteur_public_complet_si_file_ouverte():
     assert e.restantes == 1 and e.file_std and not e.file_pmr
 
 
+def test_totaux_salle_standard_plus_pmr():
+    b, _, _ = fabrique(capacite=296, pmr=4)
+    res(b, "A", 3, 1)
+    e = b.etat()
+    assert e.capacite_totale == 300 and e.confirmees_totales == 4 and e.restantes_totales == 296
+
+
 def test_annuler_deux_fois_ou_token_inconnu():
     b, _, _ = fabrique()
     r = res(b, "A")

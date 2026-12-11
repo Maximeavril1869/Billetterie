@@ -204,10 +204,13 @@ def page_admin(svc):
         return
     e = svc.etat()
     c1, c2, c3 = st.columns(3)
-    c1.metric("Places confirmées", f"{e.confirmees} / {e.capacite}")
-    c2.metric("Places restantes", e.restantes)
+    c1.metric("Places confirmées (total)", f"{e.confirmees_totales} / {e.capacite_totale}")
+    c2.metric("Places restantes (total)", e.restantes_totales)
     c3.metric("Demandes en attente", e.en_attente)
-    st.metric("Places PMR confirmées", f"{e.pmr_confirmees} / {e.capacite_pmr}")
+    st.caption(
+        f"Détail : standard {e.confirmees} / {e.capacite} (restantes : {e.restantes}) — "
+        f"PMR {e.pmr_confirmees} / {e.capacite_pmr} (restantes : {e.pmr_restantes})."
+    )
     url = secret("GRIST_DOC_URL")
     if url:
         st.link_button("Ouvrir la liste dans Grist", url)
@@ -297,11 +300,11 @@ def page_publique(svc):
     with compteur:
         try:
             e = svc.etat()
-            st.progress(min(e.confirmees / e.capacite, 1.0))
+            st.progress(min(e.confirmees_totales / e.capacite_totale, 1.0))
             if e.file_std:
                 st.warning("Complet — vous pouvez tout de même vous inscrire sur liste d'attente.")
             else:
-                st.markdown(f"**{e.restantes} places restantes** sur {e.capacite}")
+                st.markdown(f"**{e.restantes_totales} places restantes** sur {e.capacite_totale}")
             if e.capacite_pmr:
                 if e.file_pmr:
                     st.markdown("♿ **Places PMR : complet** — liste d'attente possible.")

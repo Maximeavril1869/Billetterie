@@ -32,6 +32,19 @@ class Etat:
     attente_pmr: int = 0   # demandes en attente qui touchent les places PMR
 
     @property
+    def capacite_totale(self):
+        """Salle entière : places standard + PMR."""
+        return self.capacite + self.capacite_pmr
+
+    @property
+    def restantes_totales(self):
+        return self.restantes + self.pmr_restantes
+
+    @property
+    def confirmees_totales(self):
+        return self.confirmees + self.pmr_confirmees
+
+    @property
     def file_std(self):
         """Vrai si une nouvelle demande standard irait en liste d'attente (complet, ou file déjà ouverte)."""
         return self.complet or self.attente_std > 0

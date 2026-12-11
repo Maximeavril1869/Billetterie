@@ -1,7 +1,7 @@
 """Paramètres de l'appli : infos du concert, jauge et lecture des secrets."""
 import os
 
-VERSION = "1.2.1"  # version de l'appli, affichée en bas des pages
+VERSION = "1.3.0"  # version de l'appli, affichée en bas des pages
 
 # ---- À modifier ici si besoin -------------------------------------------
 CONCERT = {
@@ -16,8 +16,8 @@ CONCERT = {
     "lieu": "Salle La 2Deuche, Lempdes",
     "adresse": "14 rue Alexandre Vialatte, 63370 Lempdes",
 }
-CAPACITE = 300            # places standard
-CAPACITE_PMR = 4          # places PMR, en plus des places standard
+CAPACITE = 296            # places standard (296 + 4 PMR = 300 places au total)
+CAPACITE_PMR = 4          # places PMR, comprises dans les 300 places au total
 MAX_PAR_RESERVATION = 10  # plafond par réservation (places standard + PMR)
 MAX_PMR_PAR_RESERVATION = 2  # dont PMR au maximum
 UNE_RESA_PAR_EMAIL = True  # une seule réservation active par adresse e-mail
